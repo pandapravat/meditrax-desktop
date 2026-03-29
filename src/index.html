@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Meditrax - Pharmaceutical Retail Application">
+    <title>Meditrax Web App</title>
+
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Core Application CSS -->
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- Chart.js for Reports -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <div id="app-container" class="app-layout">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <span class="logo-icon">💊</span>
+                    <h1>Meditrax</h1>
+                </div>
+            </div>
+            <nav class="sidebar-nav" id="main-nav">
+                <a href="#dashboard" class="nav-item active" data-route="dashboard">
+                    <span class="icon">📊</span>
+                    <span class="label">Dashboard</span>
+                </a>
+                <a href="#sales" class="nav-item" data-route="sales">
+                    <span class="icon">🛒</span>
+                    <span class="label">Sales</span>
+                </a>
+                <a href="#inventory" class="nav-item" data-route="inventory">
+                    <span class="icon">💊</span>
+                    <span class="label">Drug Inventory</span>
+                </a>
+                <a href="#parties" class="nav-item" data-route="parties">
+                    <span class="icon">👥</span>
+                    <span class="label">Parties & Vendors</span>
+                </a>
+                <a href="#reports" class="nav-item" data-route="reports">
+                    <span class="icon">📈</span>
+                    <span class="label">Reports</span>
+                </a>
+                <a href="#settings" class="nav-item" data-route="settings">
+                    <span class="icon">⚙️</span>
+                    <span class="label">Settings</span>
+                </a>
+                <a href="#about" class="nav-item" data-route="about">
+                    <span class="icon">ℹ️</span>
+                    <span class="label">About Meditrax</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="avatar">A</div>
+                    <div class="user-info">
+                        <span class="user-name" id="sidebar-user-name">Admin User</span>
+                        <span class="user-role">Super Admin</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <header class="top-header">
+                <h2 id="page-title">Dashboard</h2>
+                <div class="header-actions">
+                    <button class="btn btn-outline" id="theme-toggle" aria-label="Toggle Theme">🌙</button>
+                    <button class="btn btn-primary" id="quick-sale-btn">+ New Sale</button>
+                </div>
+            </header>
+
+            <div id="view-container" class="view-container">
+                <!-- Views are injected here by app.js -->
+            </div>
+        </main>
+    </div>
+
+    <div id="toast-container"></div>
+    <!-- Global Loading Overlay -->
+    <div id="global-loader" class="loader-overlay" style="display: none;">
+        <div class="loader-spinner"></div>
+    </div>
+    
+    <script type="module" src="app.js"></script>
+</body>
+
+</html>
